@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>Virada (simulação)</title>
-<meta name="theme-color" content="#f6f4ee">
+<meta name="theme-color" content="#f7f5f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Virada">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{--g:#0b3d2e;--g2:#14614a;--au:#e9c46a;--bg:#f6f4ee;--card:#fff;--tx:#17201c;--mu:#6b746f;--ln:#e6e2d8}
+:root{--g:#820ad1;--g2:#6a08ab;--au:#e9c46a;--bg:#f7f5f9;--card:#fff;--tx:#1b1720;--mu:#726d78;--ln:#e7e3ec}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 #app{max-width:520px;margin:0 auto}
@@ -29,7 +29,7 @@ main{padding:18px 18px 0}
 .big{font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:4px;word-break:break-word}
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 18px}
 .actions button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;font-weight:600}
-.ic{width:62px;height:62px;border-radius:20px;background:#e7efe9;color:var(--g);display:grid;place-items:center}
+.ic{width:62px;height:62px;border-radius:20px;background:#f1e6fa;color:var(--g);display:grid;place-items:center}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 h2{font-size:17px;margin:20px 2px 10px}
 .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--ln)}
@@ -39,12 +39,12 @@ h2{font-size:17px;margin:20px 2px 10px}
 .item div.t{flex:1;min-width:0}
 .item div.t p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .val{font-weight:700;font-size:14px;white-space:nowrap}
-.pos{color:#14804a}
+.pos{color:#820ad1}
 label{display:block;font-size:13px;font-weight:600;color:var(--mu);margin:14px 2px 6px}
 input,select{width:100%;padding:14px;border:1px solid var(--ln);border-radius:14px;background:#fff;appearance:none;-webkit-appearance:none}
 input.money{font-size:30px;font-weight:800}
 .btn{width:100%;background:var(--g);color:#fff;font-weight:700;padding:16px;border-radius:16px;margin-top:16px}
-.btn.alt{background:#e7efe9;color:var(--g)}
+.btn.alt{background:#f1e6fa;color:var(--g)}
 .btn.danger{background:#fbe9e7;color:#a3261b}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a,.chips button{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;color:var(--g)}
@@ -58,7 +58,7 @@ nav button.on{background:#820ad1;color:#fff}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:16px 0;font-size:14px}
 dt{color:var(--mu)}dd{text-align:right;font-weight:600;overflow-wrap:anywhere}
 .photo{width:100%;border-radius:14px;margin-top:12px;max-height:240px;object-fit:cover}
-#toast{position:fixed;left:18px;right:18px;top:calc(14px + env(safe-area-inset-top));background:#17201c;color:#fff;padding:14px;border-radius:14px;text-align:center;display:none;z-index:9}
+#toast{position:fixed;left:18px;right:18px;top:calc(14px + env(safe-area-inset-top));background:#1b1720;color:#fff;padding:14px;border-radius:14px;text-align:center;display:none;z-index:9}
 #ov{position:fixed;inset:0;background:var(--g);color:#fff;display:none;place-items:center;text-align:center;z-index:8;padding:30px}
 .spin{width:56px;height:56px;border:5px solid #fff3;border-top-color:var(--au);border-radius:50%;margin:0 auto 20px;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(1turn)}}
