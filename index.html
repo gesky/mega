@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>Virada (simulação)</title>
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#f6f4ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Virada">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -17,12 +17,12 @@ body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif
 #app{max-width:520px;margin:0 auto}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-header{background:var(--g);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 24px}
+header{padding:calc(18px + env(safe-area-inset-top)) 22px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font-weight:800;letter-spacing:-.5px;font-size:22px}
 .logo b{color:var(--au)}
-.tag{font-size:11px;font-weight:700;letter-spacing:1.5px;border:1px solid var(--au);color:var(--au);padding:3px 8px;border-radius:99px}
-header h1{font-size:20px;margin-top:22px;font-weight:600}
+.tag{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:1.5px;border:1px solid var(--ln);color:var(--mu);padding:3px 8px;border-radius:99px}
+header h1{font-size:22px;margin-top:6px;font-weight:700}
 main{padding:18px 18px 0}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:14px}
 .mu{color:var(--mu);font-size:14px}
@@ -84,9 +84,10 @@ const icon=n=>`<svg viewBox="0 0 24 24">${I[n]}</svg>`;
 const CATS=['Casa e imóveis','Carros','Viagens','Família','Doações','Tecnologia','Moda','Lazer','Negócios','Outros'];
 const SITES=[['Zap Imóveis','https://www.zapimoveis.com.br'],['QuintoAndar','https://www.quintoandar.com.br'],['Webmotors','https://www.webmotors.com.br'],['Mercado Livre','https://www.mercadolivre.com.br'],['Amazon','https://www.amazon.com.br'],['Apple','https://www.apple.com/br/store'],['Decolar','https://www.decolar.com'],['Airbnb','https://www.airbnb.com.br'],['Tok&Stok','https://www.tokstok.com.br'],['Google Imagens','https://www.google.com/imghp?hl=pt-BR']];
 
-const fresh=()=>({names:'Pedro e Amanda',rate:10,hide:false,wishes:[],boxes:[],tx:[{id:'premio',kind:'in',title:'Prêmio Mega (simulado)',who:'Sorteio imaginário',cat:'Prêmio',cents:PRIZE,ts:Date.now()}]});
+const fresh=()=>({names:'Amanda',rate:10,hide:false,wishes:[],boxes:[],tx:[{id:'premio',kind:'in',title:'Prêmio Mega (simulado)',who:'Sorteio imaginário',cat:'Prêmio',cents:PRIZE,ts:Date.now()}]});
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=S||fresh();
+if(S.names==='Pedro e Amanda')S.names='Amanda';
 let view='home', arg=null, draft={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Sem espaço para salvar. Use fotos menores ou remova alguns itens.');return false}};
 
@@ -103,7 +104,7 @@ function go(v,a){view=v;arg=a??null;if(v!=='buy')draft=v==='pix'?draft:{};render
 /* rendimento simulado das reservas: juros compostos por dia corrido */
 function accrue(){const now=Date.now();S.boxes.forEach(b=>{const d=Math.floor((now-b.last)/864e5);if(d>0){const n=Math.round(b.cents*Math.pow(1+S.rate/100,d/365));b.earned+=n-b.cents;b.cents=n;b.last+=d*864e5}});save()}
 
-const head=(t,back)=>`<header><div class="row">${back?`<button data-go="home" style="color:#fff;font-weight:600">Voltar</button>`:'<span class="logo">virada<b>.</b></span>'}<span class="tag">SIMULAÇÃO</span></div><h1>${t}</h1></header>`;
+const head=(t,back)=>`<header><div class="row">${back?`<button data-go="home" style="font-weight:600">Voltar</button>`:''}<span class="tag">SIMULAÇÃO</span></div><h1>${t}</h1></header>`;
 const txRow=t=>`<button class="item" data-go="receipt" data-arg="${t.id}"><span class="ic">${t.photo?`<img src="${t.photo}" alt="">`:icon(t.kind==='in'?'star':t.type==='buy'?'bag':t.type==='box'?'safe':'pix')}</span><div class="t"><p><b>${esc(t.title)}</b></p><p class="mu">${esc(t.who)} · ${when(t.ts)}</p><p class="val ${t.kind==='in'?'pos':''}">${t.kind==='in'?'+':'-'} ${show(t.cents)}</p></div></button>`;
 const sorted=()=>[...S.tx].sort((a,b)=>b.ts-a.ts);
 const moneyField=(id,v)=>`<input class="money" id="${id}" inputmode="numeric" data-money data-c="${v||0}" value="${brl(v||0)}">`;
